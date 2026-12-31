@@ -12,6 +12,8 @@ Dates: Jan 1–2, 2027.
 | `schedule.html` | Schedule, sessions, labs |
 | `register.html` | Registration form (embedded) plus room/payment info |
 | `faq.html` | FAQ and contact |
+| `wise-company.html` | Lab 2 handout (Katie Short), linked from the Schedule page. The PDF is `assets/handouts/wise-company.pdf`; change both together |
+| `the-preparation.html` | Session 2 sermon notes (Katie Short), linked from the Speakers page. The PDF is `assets/handouts/the-preparation.pdf`; change both together |
 | `survey.html` | Post-conference survey (10 questions and a comments box, anonymous) |
 | `privacy.html` | Privacy policy (linked in every footer) |
 | `css/styles.css` | All styling |
