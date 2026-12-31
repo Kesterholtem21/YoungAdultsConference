@@ -12,6 +12,7 @@ Dates: Jan 1–2, 2027.
 | `schedule.html` | Schedule, sessions, labs |
 | `register.html` | Registration form (embedded) plus room/payment info |
 | `faq.html` | FAQ and contact |
+| `survey.html` | Post-conference survey (10 questions with comment boxes, anonymous) |
 | `privacy.html` | Privacy policy (linked in every footer) |
 | `css/styles.css` | All styling |
 | `assets/speakers/` | Speaker photos |
@@ -45,6 +46,10 @@ Edit the HTML files directly. Anything marked `<span class="tbd">TBD</span>` is 
 ## Registration
 
 Registration runs on Planning Center Registrations (Church Center): https://ybfree.churchcenter.com/registrations/events/4045114. The Register page (`register.html`) links out to it. If the signup link ever changes, update the button in `register.html` (search for `churchcenter.com`). Do **not** store attendee data, spreadsheets, or API keys in this repo; it is public.
+
+## Survey
+
+`survey.html` shows the questions listed in `js/survey.js` and sends the answers to a Google Form. To connect it, run `tools/create-survey-form.gs` once (steps are at the top of that file) and paste the line it prints into `js/survey.js`. Until then the page says "The survey opens soon". Open `survey.html?preview` to see the questions without sending anything. If you change a question or choice, change it in both `js/survey.js` and the Google Form: the choices must match exactly. When you edit `js/survey.js`, bump its `?v=` number in `survey.html`. To close the survey, set `FORM` back to `{ id: "", entries: [], comments: [] }`.
 
 ## Domain and security
 
