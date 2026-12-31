@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&family=Red+Hat+Text:wght@300;400;500;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=62">
+  <link rel="stylesheet" href="css/styles.css?v=63">
 </head>
 <body class="photo-top">
   <header class="site-header">
@@ -38,6 +38,10 @@
         <form id="survey" class="survey" hidden>
           <p class="lead">10 quick questions. It&rsquo;s anonymous, and you can skip any question. To stay anonymous, leave your name out of the comments.</p>
           <div id="survey-questions"></div>
+          <div class="comment">
+            <label for="survey-comments">Additional comments <small>(optional)</small></label>
+            <textarea id="survey-comments" name="comments" rows="5" maxlength="5000"></textarea>
+          </div>
           <button class="btn" type="submit">Send my answers</button>
           <p id="survey-status" class="survey-status" role="status"></p>
         </form>
@@ -74,6 +78,6 @@
   <script src="js/effects.js"></script>
   <script src="js/scrollbar.js"></script>
   <script src="js/buttons.js"></script>
-  <script src="js/survey.js?v=8"></script>
+  <script src="js/survey.js?v=9"></script>
 </body>
 </html>

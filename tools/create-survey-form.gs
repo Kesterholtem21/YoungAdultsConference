@@ -39,11 +39,10 @@ function createSurveyForm() {
   form.setCollectEmail(false);
   try { form.setRequireLogin(false); } catch (e) { /* only exists on Google Workspace accounts */ }
 
-  var items = [], notes = [];
-  QUESTIONS.forEach(function (item) {
-    items.push(form.addMultipleChoiceItem().setTitle(item.q).setChoiceValues(item.choices).setRequired(false));
-    notes.push(form.addParagraphTextItem().setTitle("Comments: " + item.q).setRequired(false));
+  var items = QUESTIONS.map(function (item) {
+    return form.addMultipleChoiceItem().setTitle(item.q).setChoiceValues(item.choices).setRequired(false);
   });
+  var note = form.addParagraphTextItem().setTitle("Additional comments").setRequired(false);
   if (form.setPublished) form.setPublished(true);
 
   function entryId(item, answer) {
@@ -51,10 +50,10 @@ function createSurveyForm() {
     return url.match(/entry\.(\d+)=/)[1];
   }
   var entries = items.map(function (item, i) { return entryId(item, QUESTIONS[i].choices[0]); });
-  var comments = notes.map(function (item) { return entryId(item, "test"); });
+  var comment = entryId(note, "test");
   var id = form.getPublishedUrl().match(/\/d\/e\/([^\/]+)/)[1];
 
-  Logger.log("Paste this line into js/survey.js:\n\n  var FORM = " + JSON.stringify({ id: id, entries: entries, comments: comments }) + ";\n");
+  Logger.log("Paste this line into js/survey.js:\n\n  var FORM = " + JSON.stringify({ id: id, entries: entries, comment: comment }) + ";\n");
   Logger.log("See the answers here (Responses tab): " + form.getEditUrl());
 
   // Lets Katie open the form and read the answers from her own account

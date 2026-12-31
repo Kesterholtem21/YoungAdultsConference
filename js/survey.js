@@ -6,9 +6,9 @@
 
    CHANGE A QUESTION: the wording of each choice must match the Google Form exactly, or Google drops the answer.
    Change it here AND in the Google Form. The order of the questions must match FORM.entries.
-   Every question also gets an optional comments box, saved to its own question in the form (FORM.comments, same order). */
+   The one comments box at the end of the survey is saved to the form question in FORM.comment. */
 (function () {
-  var FORM = {"id":"1FAIpQLSfOaAgBFrTrmO3iKcP_e53YbDQNIVSmzS-IILYWefU6_AGnug","entries":["1321633896","1477831144","486533212","383386825","906537325","1713455328","1506750990","166289119","1212336799","1052543255"],"comments":["1428858498","2017218114","697263348","293067340","669901788","1002794200","1250598410","190568685","713712169","1668639158"]};
+  var FORM = {"id":"1FAIpQLSfOaAgBFrTrmO3iKcP_e53YbDQNIVSmzS-IILYWefU6_AGnug","entries":["1321633896","1477831144","486533212","383386825","906537325","1713455328","1506750990","166289119","1212336799","1052543255"],"comment":"1668639158"};
 
   var QUESTIONS = [
     { q: "How was your overall experience at LAMP?",
@@ -41,14 +41,13 @@
   var soon = document.getElementById("survey-soon");
   var thanks = document.getElementById("survey-thanks");
   var preview = /[?&]preview\b/.test(location.search);
-  var connected = !!FORM.id && FORM.entries.length === QUESTIONS.length &&
-    !!FORM.comments && FORM.comments.length === QUESTIONS.length;
+  var connected = !!FORM.id && FORM.entries.length === QUESTIONS.length;
 
   if (!connected && !preview) { soon.hidden = false; return; }
 
   QUESTIONS.forEach(function (item, i) {
     var set = document.createElement("fieldset"), legend = document.createElement("legend"), num = document.createElement("span");
-    num.className = "num"; num.textContent = i + 1;
+    num.className = "num"; num.textContent = (i + 1) + ".";
     legend.appendChild(num);
     legend.appendChild(document.createTextNode(" " + item.q));
     set.appendChild(legend);
@@ -59,13 +58,6 @@
       label.appendChild(document.createTextNode(choice));
       set.appendChild(label);
     });
-    var note = document.createElement("div"), noteLabel = document.createElement("label"), box = document.createElement("textarea");
-    note.className = "comment";
-    noteLabel.htmlFor = box.id = box.name = "c" + i;
-    noteLabel.textContent = "Additional comments (optional)";
-    box.rows = 2; box.maxLength = 2000;
-    note.appendChild(noteLabel); note.appendChild(box);
-    set.appendChild(note);
     list.appendChild(set);
   });
   form.hidden = false;
@@ -84,9 +76,9 @@
     QUESTIONS.forEach(function (item, i) {
       var picked = form.querySelector('input[name="q' + i + '"]:checked');
       if (picked) { answered++; body.append("entry." + FORM.entries[i], picked.value); }
-      var comment = form.elements["c" + i].value.trim();
-      if (comment) { answered++; body.append("entry." + FORM.comments[i], comment); }
     });
+    var comment = form.elements.comments.value.trim();
+    if (comment) { answered++; body.append("entry." + FORM.comment, comment); }
     if (!answered) { status.textContent = "Answer at least one question first."; return; }
     if (preview) { done(); return; }
 
